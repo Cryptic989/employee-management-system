@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Management</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+    input, button { padding: 5px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Employee Management</h2>
+
+  <div>
+    <input id="name" placeholder="Name">
+    <input id="email" placeholder="Email">
+    <input id="dept" placeholder="Department">
+    <button onclick="addEmployee()">Add</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="empTable"></tbody>
+  </table>
+
+  <script>
+    // function fetchEmployees() {
+    //   fetch('http://localhost:5000/employees')
+    //     .then(res => res.json())
+    //     .then(data => {
+    //       const table = document.getElementById("empTable");
+    //       table.innerHTML = "";
+    //       data.forEach(emp => {
+    //         table.innerHTML += `
+    //           <tr>
+    //             <td>${emp.id}</td>
+    //             <td><input value="${emp.name}" id="name-${emp.id}"></td>
+    //             <td><input value="${emp.email}" id="email-${emp.id}"></td>
+    //             <td><input value="${emp.department}" id="dept-${emp.id}"></td>
+    //             <td>
+    //               <button onclick="updateEmployee(${emp.id})">Update</button>
+    //             </td>
+    //           </tr>`;
+    //       });
+    //     });
+    // }
+
+    function addEmployee() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const dept = document.getElementById("dept").value;
+      // console.log("He,llo")
+
+      fetch('http://127.0.0.1:5000/employees', {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, email, department: dept })
+      }).then(() => {console.log("Successfull"); fetchEmployees()});
+    }
+
+    function updateEmployee(id) {
+      const name = document.getElementById(`name-${id}`).value;
+      const email = document.getElementById(`email-${id}`).value;
+      const dept = document.getElementById(`dept-${id}`).value;
+
+      fetch(`http://localhost:5000/employee/${id}`, {
+        method: "PUT",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, email, department: dept })
+      }).then(() => fetchEmployees());
+    }
+
+    window.onload = fetchEmployees;
+  </script>
+</body>
+</html>

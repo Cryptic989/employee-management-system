@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Attendance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, rgb(255, 0, 0), rgb(0, 128, 0), rgb(0, 0, 255));
+      background-size: 300% 300%;
+      animation: gradientShift 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #1f2937;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      color: white;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      object-fit: cover;
+      border: 2px solid #00ffff;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      background-color: #374151;
+      box-shadow: 0 0 10px cyan;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .attendance-card {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .attendance-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+    }
+
+    .attendance-card h2 {
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      background-color: #2563eb;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+      box-shadow: 0 0 10px rgba(0, 128, 255, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="profile">
+      <img src="admin.png" alt="User" />
+      <h3>JOHN WICK</h3>
+      <p>Admin</p>
+    </div>
+    <ul class="menu">
+ <li><a href="home.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="project.html"><i class="fas fa-folder"></i> Projects</a></li>
+      <li><a href="emp2.html"><i class="fas fa-users"></i> Employees</a></li>
+      <li><a href="attend.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+      <li><a href="holiday.html"><i class="fas fa-plane"></i> Holidays</a></li>
+      <li><a href="register2.html"><i class="fas fa-user-tie"></i>Register</a></li>
+      <!-- <li><a href="#"><i class="fas fa-money-bill"></i> Payroll</a></li> -->
+      <li><a href="update.html"><i class="fas fa-cogs"></i> Update</a></li>    
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="attendance-card">
+      <h2>Mark Your Attendance</h2>
+      <button class="btn" onclick="markAttendance('checkin')">Check In</button>
+      <button class="btn" onclick="markAttendance('checkout')">Check Out</button>
+      <p id="status"></p>
+    </div>
+  </div>
+
+  <script>
+    function markAttendance(type) {
+      const now = new Date().toLocaleString();
+      const status = document.getElementById("status");
+      if (type === 'checkin') {
+        status.innerText = `✅ Checked In at ${now}`;
+        status.style.color = 'lightgreen';
+      } else {
+        status.innerText = `👋 Checked Out at ${now}`;
+        status.style.color = 'orange';
+      }
+    }
+  </script>
+</body>
+</html>

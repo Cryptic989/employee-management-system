@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Company Homepage - Glowing Hover</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #111;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #1f2937;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      color: white;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      object-fit: cover;
+      border: 2px solid #00ffff;
+    }
+
+    .profile h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .profile p {
+      margin: 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li {
+      margin: 15px 0;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .menu a:hover {
+      background-color: #374151;
+      box-shadow: 0 0 10px rgb(0, 255, 255), 0 0 20px rgb(0, 128, 255);
+    }
+
+    .menu i {
+      width: 25px;
+      text-align: center;
+      margin-right: 10px;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 60px;
+      flex-grow: 1;
+      background-color: #ffffff;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #1f2937;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 40px;
+    }
+
+    .hero {
+      background-color: #1f2937;
+      color: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 50px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .hero:hover {
+      box-shadow: 0 0 20px rgb(0, 255, 255), 0 0 40px rgb(0, 128, 255);
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background-color: #10b981;
+      border: none;
+      padding: 12px 30px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: #059669;
+      box-shadow: 0 0 12px rgba(0, 255, 128, 0.8), 0 0 24px rgba(0, 255, 128, 0.5);
+    }
+
+    .services {
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #1f2937;
+    }
+
+    .service-cards {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .service-card {
+      background-color: #1f2937;
+      color: white;
+      border-radius: 12px;
+      padding: 25px;
+      width: 280px;
+      text-align: center;
+      transition: 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 15px rgb(0, 255, 255), 0 0 30px rgb(0, 128, 255);
+    }
+
+    .service-card h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 30px 20px;
+      }
+
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+      }
+
+      .service-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    } */
+  @media (max-width: 768px) {
+    body {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile {
+      margin-bottom: 10px;
+      text-align: left;
+      flex: 1 1 100%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 0;
+    }
+
+    .profile h3 {
+      font-size: 16px;
+    }
+
+    .profile p {
+      font-size: 12px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .menu li {
+      margin: 5px;
+      flex: 1 1 auto;
+    }
+
+    .menu a {
+      font-size: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .main-content {
+      margin-left: 0;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+    }
+
+    header p {
+      font-size: 1rem;
+    }
+
+    .hero {
+      padding: 25px;
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    .service-cards {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .service-card {
+      width: 100%;
+    }
+
+    footer {
+      font-size: 0.8rem;
+    }
+        }
+
+  @media (max-width: 480px) {
+    .profile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .menu {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .menu li {
+      width: 100%;
+    }
+
+    .menu a {
+      justify-content: center;
+    }
+  }
+
+
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="profile">
+      <img src="admin.png" alt="User" />
+      <h3>JOHN WICK</h3>
+      <p>Admin</p>
+    </div>
+    <ul class="menu">
+      <li><a href="home.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="project.html"><i class="fas fa-folder"></i> Projects</a></li>
+      <li><a href="emp2.html"><i class="fas fa-users"></i> Employees</a></li>
+      <li><a href="attend.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+      <li><a href="holiday.html"><i class="fas fa-plane"></i> Holidays</a></li>
+      <li><a href="register2.html"><i class="fas fa-user-tie"></i>Register</a></li>
+      <!-- <li><a href="#"><i class="fas fa-money-bill"></i> Payroll</a></li> -->
+      <li><a href="update.html"><i class="fas fa-cogs"></i> Update</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h1>Welcome to MyCompany</h1>
+      <p>Empowering businesses through innovation and technology.</p>
+    </header>
+
+    <section class="hero">
+      <h2>Transforming Ideas into Reality</h2>
+      <p>Our team of experts helps you grow your business through cutting-edge solutions.</p>
+      <button onclick="contactUs()">Contact Us</button>
+    </section>
+
+    <section class="services">
+      <h2>Our Services</h2>
+      <div class="service-cards">
+        <div class="service-card">
+          <h3><i class="fas fa-lightbulb"></i> Consulting</h3>
+          <p>Strategic business guidance to help you scale faster.</p>
+        </div>
+        <div class="service-card">
+          <h3><i class="fas fa-code"></i> Development</h3>
+          <p>High-quality software tailored to your exact needs.</p>
+        </div>
+        <div class="service-card">
+          <h3><i class="fas fa-chart-line"></i> Marketing</h3>
+          <p>Targeted campaigns that get your business noticed.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2025 MyCompany. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function contactUs() {
+      alert("Thank you for reaching out! Please email us at contact@mycompany.com");
+    }
+  </script>
+</body>
+</html>

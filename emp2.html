@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e1e1e;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ali {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #1f2937;
+      padding: 20px;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+        .profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00ffff;
+      margin-bottom: 10px;
+    }
+
+    .profile h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .profile p {
+      margin: 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu li {
+      margin: 15px 0;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      background-color: #374151;
+    }
+
+    .menu i {
+      width: 25px;
+      text-align: center;
+      margin-right: 10px;
+    }
+
+    #employeeList {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .employee-card {
+      background-color: #2b2b2b;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+      height: 250px;
+      width: 200px;
+      cursor: pointer;
+    }
+
+    .employee-card:hover {
+      transform: scale(1.03);
+            box-shadow: 0 0 20px rgb(255, 0, 0), 0 0 20px rgb(0, 255, 0), 0 0 20px rgb(0, 0, 255);
+      border-image: linear-gradient(45deg, red, green, blue) 1;
+
+    }
+
+    .employee-photo {
+      width: 90px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .employee-details{
+        padding: 0;
+    
+    }
+    .employee-details li {
+      list-style: none;
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .modal-content {
+      background-color: #2e2e2e;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      text-align: left;
+      color: white;
+    }
+
+    .modal-content img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: block;
+      margin: auto;
+    }
+
+    .close {
+      color: white;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="ali">
+    <div class="sidebar">
+      <div class="profile">
+        <img src="admin.png">
+        <h3>JOHN WICK</h3>
+        <p>Admin</p>
+      </div>
+      <ul class="menu">
+        <li><a href="home.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="project.html"><i class="fas fa-folder"></i> Projects</a></li>
+        <li><a href="emp2.html"><i class="fas fa-users"></i> Employees</a></li>
+        <li><a href="attend.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="holiday.html"><i class="fas fa-plane"></i> Holidays</a></li>
+        <li><a href="register2.html"><i class="fas fa-user-tie"></i> Register</a></li>
+        <!-- <li><a href="#"><i class="fas fa-money-bill"></i> Payroll</a></li> -->
+        <li><a href="update.html"><i class="fas fa-cogs"></i> Update</a></li>
+      </ul>
+    </div>
+
+    <ul id="employeeList"></ul>
+  </div>
+
+  <!-- Modal -->
+  <div id="employeeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="modalClose">&times;</span>
+      <img id="modalPhoto" src="" alt="Profile">
+      <h2 id="modalName"></h2>
+      <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+      <p><strong>Department:</strong> <span id="modalDepartment"></span></p>
+      <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+      <p><strong>DOB:</strong> <span id="modalDob"></span></p>
+    </div>
+  </div>
+
+  <script>
+    async function fetchEmployees() {
+      try {
+        const response = await fetch('http://127.0.0.1:5000/employ');
+        if (!response.ok) {
+          throw new Error("Failed to fetch employees");
+        }
+
+        const employees = await response.json();
+        const list = document.getElementById("employeeList");
+        list.innerHTML = "";
+
+        employees.forEach(emp => {
+          const card = document.createElement("li");
+          card.className = "employee-card";
+
+          const photo = document.createElement("img");
+          photo.className = "employee-photo";
+          photo.src = `http://127.0.0.1:5000/uploads/${emp.photo}`;
+          photo.alt = emp.name;
+
+          const details = document.createElement("ul");
+          details.className = "employee-details";
+          details.innerHTML = `
+            <li><strong>${emp.name}</strong></li>
+            <li>${emp.email}</li>
+            <li>${emp.department || 'N/A'}</li>
+          `;
+
+          card.appendChild(photo);
+          card.appendChild(details);
+
+          card.addEventListener('click', () => {
+            showEmployeeDetails(emp);
+          });
+
+          list.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error loading employees:", err);
+        document.getElementById("employeeList").innerHTML = "<li>Error loading employee data</li>";
+      }
+    }
+
+    function showEmployeeDetails(emp) {
+      document.getElementById('modalPhoto').src = `http://127.0.0.1:5000/uploads/${emp.photo}`;
+      document.getElementById('modalName').textContent = emp.name;
+      document.getElementById('modalEmail').textContent = emp.email;
+      document.getElementById('modalDepartment').textContent = emp.department || "N/A";
+      document.getElementById('modalPhone').textContent = emp.phone || "Not available";
+      document.getElementById('modalDob').textContent = emp.dob || "Not available";
+      document.getElementById('employeeModal').style.display = "block";
+    }
+
+    document.getElementById('modalClose').onclick = function () {
+      document.getElementById('employeeModal').style.display = "none";
+    };
+
+    window.onclick = function (event) {
+      if (event.target == document.getElementById('employeeModal')) {
+        document.getElementById('employeeModal').style.display = "none";
+      }
+    }
+
+    window.onload = fetchEmployees;
+  </script>
+</body>
+</html>

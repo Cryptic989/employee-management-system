@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Update Employee DOB</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #111;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #1f2937;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      color: white;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00ffff;
+      margin-bottom: 10px;
+    }
+
+    .profile h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .profile p {
+      margin: 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li {
+      margin: 15px 0;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .menu a:hover {
+      background-color: #374151;
+      box-shadow: 0 0 10px rgb(0, 255, 255), 0 0 20px rgb(0, 128, 255);
+    }
+
+    .menu i {
+      width: 25px;
+      text-align: center;
+      margin-right: 10px;
+    }
+
+    .main-content {   
+      margin-left: 270px;
+      padding: 40px 30px;
+    }
+
+    h2 {
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #111827;
+      color: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #444;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1f2937;
+      color: white;
+    }
+
+    td input {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: none;
+      background-color: #374151;
+      color: white;
+    }
+
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    button {
+      padding: 6px 12px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+      box-shadow: 0 0 10px rgba(0, 128, 255, 0.6);
+    }
+
+    img {
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      table, th, td {
+        font-size: 12px;
+      }
+
+      td input {
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+
+      button {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="profile">
+      <img src="admin.png" alt="User" />
+      <h3>JOHN WICK</h3>
+      <p>Admin</p>
+    </div>
+    <ul class="menu">
+      <li><a href="home.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="project.html"><i class="fas fa-folder"></i> Projects</a></li>
+      <li><a href="emp2.html"><i class="fas fa-users"></i> Employees</a></li>
+      <li><a href="attend.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+      <li><a href="holiday.html"><i class="fas fa-plane"></i> Holidays</a></li>
+      <li><a href="register2.html"><i class="fas fa-user-tie"></i> Register</a></li>
+      <li><a href="update.html"><i class="fas fa-cogs"></i> Update</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <h2>Update Employee DOB</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>DOB</th>
+          <th>Phone</th>
+          <th>Photo</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="empTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function fetchEmployees() {
+      const res = await fetch('http://localhost:5000/employ');
+      const data = await res.json();
+      const table = document.getElementById("empTable");
+      table.innerHTML = "";
+
+      data.forEach(emp => {
+        const dobValue = new Date(emp.dob);//emp.dob ? emp.dob.split("T")[0] : "";
+        const formattedDate = dobValue.toISOString().split('T')[0];
+console.log(formattedDate);
+        table.innerHTML += `
+          <tr>
+            <td>${emp.id}</td>
+            <td><input type="text" value="${emp.name}" id="name-${emp.id}" /></td>
+            <td><input type="text" value="${emp.email}" id="email-${emp.id}" /></td>
+            <td><input type="text" value="${emp.department}" id="department-${emp.id}" /></td>
+            <td><input type="number" value="${emp.salary}" id="salary-${emp.id}" /></td>
+            <td><input type="date" value="${formattedDate}" id="dob-${emp.id}" /></td>
+            <td><input type="text" value="${emp.phone}" id="phone-${emp.id}" /></td>
+            <td><input type="file" id="photo-${emp.id}"></td>
+            <td><button onclick="updateEmployee(${emp.id})">Update</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    async function updateEmployee(id) {
+    console.log("ssssssssssssss", document[id])
+      const empData = {
+        name: document.getElementById(`name-${id}`).value,
+        email: document.getElementById(`email-${id}`).value,
+        department: document.getElementById(`department-${id}`).value,
+        salary: document.getElementById(`salary-${id}`).value,
+        dob: document.getElementById(`dob-${id}`).value,
+        phone: document.getElementById(`phone-${id}`).value
+      };
+
+      if (!empData.dob) {
+        alert("DOB is required");
+        return;
+      }
+
+      const res = await fetch(`http://localhost:5000/employ/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(empData)
+      });
+
+      if (res.ok) {
+        alert("Employee updated successfully");
+        fetchEmployees();
+      } else {
+        const error = await res.json();
+        alert("Update failed: " + error.error);
+      }
+    }
+
+    window.onload = fetchEmployees;
+  </script>
+</body>
+</html>
+
+
